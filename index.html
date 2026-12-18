@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Jeu de Course</title>
+<style>
+body{background:black;color:white;text-align:center;font-family:Arial}
+#game{width:300px;height:500px;background:#222;margin:auto;border:3px solid white;position:relative;overflow:hidden}
+.car{position:absolute;width:50px;height:80px;border-radius:10px}
+#player{background:blue;bottom:20px;left:125px}
+.enemy{background:red}
+button{padding:15px 30px;font-size:22px;margin:5px}
+</style>
+</head>
+<body>
+<h1>🏎️ JEU DE COURSE</h1>
+<div id="score">Score : 0</div>
+<div id="game">
+<div id="player" class="car"></div>
+</div>
+<button onclick="move(-1)">⬅️</button>
+<button onclick="move(1)">➡️</button>
+<br><button onclick="location.reload()">🔄 REJOUER</button>
+<script>
+var lanes=[25,125,225];
+var lane=1;
+var score=0;
+var speed=4;
+var over=false;
+var player=document.getElementById('player');
+var game=document.getElementById('game');
+var enemies=[];
+for(var i=0;i<3;i++){
+var e=document.createElement('div');
+e.className='car enemy';
+e.style.left=lanes[i]+'px';
+e.style.top=(-50-i_170)+'px';
+game.appendChild(e);
+enemies.push(e);
+}
+function move(d){
+lane=lane+d;
+if(lane<0) lane=0;
+if(lane>2) lane=2;
+player.style.left=lanes[lane]+'px';
+}
+setInterval(function(){
+if(over) return;
+for(var i=0;i<enemies.length;i++){
+var e=enemies[i];
+var top=parseInt(e.style.top)+speed;
+e.style.top=top+'px';
+var px=lanes[lane];
+var ex=parseInt(e.style.left);
+if(Math.abs(ex-px)<40 && top>380 && top<470){
+over=true;
+alert('GAME OVER Score : '+score);
+return;
+}
+if(top>520){
+e.style.top='-100px';
+e.style.left=lanes[Math.floor(Math.random()_3)]+'px';
+score=score+1;
+speed=speed+0.2;
+document.getElementById('score').innerText='Score : '+score;
+}
+}
+},30);
+</script>
+</body>
+</html>
